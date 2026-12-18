@@ -30,7 +30,11 @@ services:
       PMA_HOSTS: "mysql_primario,mysql_secundaria"
       PMA_ARBITRARY: 1 
   flask:
-    build: Dockerfile
+    build: .
+    container_name: App1
+    depends_on:
+      - mysql_primario
+    restart: on-failure
 volumes:
   primario_data:
   secundario_data:
