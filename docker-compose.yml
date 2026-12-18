@@ -29,9 +29,15 @@ services:
     environment:
       PMA_HOSTS: "mysql_primario,mysql_secundaria"
       PMA_ARBITRARY: 1 
-  flask:
+  flask_1:
     build: .
     container_name: App1
+    depends_on:
+      - mysql_primario
+    restart: on-failure
+  flask_2:
+    build: .
+    container_name: App2
     depends_on:
       - mysql_primario
     restart: on-failure
